@@ -15,8 +15,10 @@ import {
   ChevronRight,
   X,
   ExternalLink,
+  Star,
 } from "lucide-react";
 import { portfolioData } from "../data/portfolio";
+import { reviewsData } from "../data/reviews";
 
 // Daftar Kategori Filter (Sinkron dengan properti category di data/portfolio.js)
 const CATEGORIES = ["Semua", "Media Ajar Web", "AR & 3D", "UI/UX & Desain"];
@@ -66,6 +68,14 @@ const getYouTubeMutedEmbedUrl = (url) => {
 // Helper pengecekan apakah link_produk berisi URL valid dan tidak kosong
 const hasValidUrl = (link) => {
   return typeof link === "string" && link.trim().length > 0;
+};
+
+// Helper menghasilkan inisial nama untuk fallback avatar review
+const getInitials = (name = "") => {
+  const parts = String(name).trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "?";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 };
 
 // Helper untuk Ikon & Badge Kategori
@@ -118,6 +128,7 @@ export default function CustomDigitalPortfolio() {
   const [randomHoverMap, setRandomHoverMap] = useState({});
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [modalSlideIndex, setModalSlideIndex] = useState(0);
+  const [failedAvatars, setFailedAvatars] = useState({});
   const carouselRef = useRef(null);
 
   // Assign warna hover secara acak (mengikuti palet referensi) untuk setiap item data
@@ -447,6 +458,102 @@ export default function CustomDigitalPortfolio() {
                     </h3>
                     <p className="mt-1 text-xs md:text-[13px] text-slate-500 leading-relaxed line-clamp-3">
                       {item.description}
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* 4.5. BAGIAN REVIEW PELANGGAN (TESTIMONI) */}
+        <section
+          className="relative z-10 mt-5 md:mt-8"
+          aria-label="Review Pelanggan"
+        >
+          {/* Judul Pill Badge Glassmorphism */}
+          <div className="px-6 md:px-0 mb-4">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/70 backdrop-blur-md border border-white/60 shadow-sm">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-yellow-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-yellow-500" />
+              </span>
+              <span className="text-[11px] font-extrabold tracking-widest uppercase text-[#0c3c84]">
+                REVIEW PELANGGAN
+              </span>
+            </div>
+          </div>
+
+          {/* Horizontal Scroll Kartu Testimoni */}
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 md:gap-6 px-6 md:px-1 pb-4 no-scrollbar scroll-smooth">
+            {reviewsData.map((review) => {
+              const ratingCount = Math.min(
+                5,
+                Math.max(1, Number(review.rating) || 5)
+              );
+              const showFallbackInitials =
+                !hasValidUrl(review.avatarUrl) || failedAvatars[review.id];
+
+              return (
+                <article
+                  key={review.id}
+                  className="min-w-[85%] max-w-[85%] sm:min-w-[65%] sm:max-w-[65%] md:min-w-[46%] md:max-w-[46%] lg:min-w-[31.5%] lg:max-w-[31.5%] snap-center bg-white/70 backdrop-blur-md border border-white/50 shadow-sm rounded-2xl p-5 flex flex-col justify-between transition-all duration-300 hover:bg-white/85"
+                >
+                  <div>
+                    {/* Bagian Atas: Foto Profil + Nama & Profesi */}
+                    <div className="flex items-center gap-3.5">
+                      {showFallbackInitials ? (
+                        <div
+                          aria-hidden="true"
+                          className="shrink-0 w-12 h-12 rounded-full border-2 border-blue-100 bg-gradient-to-br from-[#0a3880] to-[#12a8e3] text-white text-sm font-extrabold flex items-center justify-center shadow-sm"
+                        >
+                          {getInitials(review.name)}
+                        </div>
+                      ) : (
+                        <img
+                          src={review.avatarUrl}
+                          alt={review.name}
+                          loading="lazy"
+                          onError={() =>
+                            setFailedAvatars((prev) => ({
+                              ...prev,
+                              [review.id]: true,
+                            }))
+                          }
+                          className="shrink-0 w-12 h-12 rounded-full object-cover border-2 border-blue-100 bg-slate-100"
+                        />
+                      )}
+
+                      <div className="min-w-0">
+                        <h3 className="text-sm font-extrabold text-slate-800 truncate">
+                          {review.name}
+                        </h3>
+                        <p className="text-xs font-medium text-blue-600 truncate">
+                          {review.profession}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Bagian Tengah: Deretan 5 Bintang */}
+                    <div
+                      className="mt-3.5 flex items-center gap-1"
+                      aria-label={`Rating ${ratingCount} dari 5 bintang`}
+                    >
+                      {Array.from({ length: 5 }).map((_, idx) => (
+                        <Star
+                          key={idx}
+                          className={`w-4 h-4 ${
+                            idx < ratingCount
+                              ? "text-yellow-400 fill-yellow-400"
+                              : "text-slate-200 fill-slate-200"
+                          }`}
+                        />
+                      ))}
+                    </div>
+
+                    {/* Bagian Bawah: Komentar Pelanggan */}
+                    <p className="mt-3 text-sm text-slate-600 italic leading-relaxed">
+                      &ldquo;{review.comment}&rdquo;
                     </p>
                   </div>
                 </article>
