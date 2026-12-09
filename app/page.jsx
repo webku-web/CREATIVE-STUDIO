@@ -614,7 +614,9 @@ export default function CustomDigitalPortfolio() {
             <span className="absolute -top-0.5 right-3 z-20 w-3 h-3 rounded-full bg-white shadow-sm pointer-events-none" />
 
             <a
-              href="https://wa.me/6281282176578?s=t"
+              href={`https://wa.me/6281282176578?text=${encodeURIComponent(
+                "Halo Kak! Saya habis lihat portofolio di website dan tertarik mau pesan produk digital custom. Boleh diskusi dulu terkait ide, estimasi biaya, dan pengerjaannya?"
+              )}`}
               target="_blank"
               rel="noopener noreferrer"
               className="relative z-10 w-full py-3.5 md:py-4 px-6 rounded-full bg-gradient-to-r from-[#fbbf24] to-[#f59e0b] hover:from-[#f59e0b] hover:to-[#d97706] active:scale-[0.99] text-slate-900 font-extrabold text-sm md:text-[15px] shadow-lg shadow-yellow-500/30 border-[3px] border-yellow-200/80 transition-all flex items-center justify-center gap-2.5"

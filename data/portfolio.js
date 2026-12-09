@@ -66,6 +66,18 @@ export const portfolioData = [
     description:
       "Wujudkan ide aplikasi Anda dengan tampilan yang clean, modern, dan nyaman digunakan. Layanan ini mencakup perancangan alur pengguna yang intuitif, desain antarmuka (UI) yang menarik, interactive prototype, hingga design system yang rapi dan siap diserahkan ke developer. Cocok untuk kebutuhan bisnis, startup, tugas akhir, maupun kompetisi.",
   },
+    {
+    id: 12,
+    title: "Aplikasi Stegano-Vault",
+    category: "Media Ajar Web",
+    mediaUrl:
+      "https://res.cloudinary.com/algozbmo/image/upload/v1796823757/Gemini_Generated_Image_2hrsel2hrsel2hrs.jpg",
+    video_produk: "",
+    link_produk:
+      "https://juliarokhmaturrizqi.github.io/stegano-vault/",
+    description:
+      "Stegano-Vault adalah aplikasi web interaktif yang berfungsi untuk menyembunyikan dan mengungkap pesan rahasia di dalam gambar menggunakan teknik steganografi digital. Dengan mengadopsi estetika bertema 'Berkas Rahasia Detektif / Sherlock Holmes', aplikasi ini memberikan pengalaman visual misterius, taktis, dan imersif, sekaligus mendemonstrasikan manipulasi data biner pada tingkat piksel secara real-time.",
+  },
 ];
 
 export default portfolioData;
